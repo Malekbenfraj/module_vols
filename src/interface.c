@@ -660,8 +660,12 @@ create_window_admin (void)
   GtkWidget *vol_entry_prix;
   GtkWidget *vol_vbox_escales;
   GtkWidget *vol_sur_escales;
-  GtkWidget *vol_champ_escales;
+  GtkWidget *vbox2;
   GtkWidget *vol_combo_escales;
+  GtkWidget *table1;
+  GtkWidget *vol_radio_escale;
+  GSList *vol_radio_escale_group = NULL;
+  GtkWidget *vol_radio_escale1;
   GtkWidget *vol_carte_ctrl;
   GtkWidget *vol_vbox_ctrl;
   GtkWidget *vol_sur_ctrl;
@@ -1694,6 +1698,7 @@ create_window_admin (void)
 
   adm_notebook_pages = gtk_notebook_new ();
   gtk_notebook_set_show_tabs (GTK_NOTEBOOK (adm_notebook_pages), FALSE);
+  gtk_notebook_set_show_border (GTK_NOTEBOOK (adm_notebook_pages), FALSE);
   gtk_widget_set_name (adm_notebook_pages, "adm_notebook_pages");
   gtk_widget_show (adm_notebook_pages);
   gtk_box_pack_start (GTK_BOX (adm_vbox_contenu), adm_notebook_pages, TRUE, TRUE, 0);
@@ -1770,6 +1775,7 @@ create_window_admin (void)
 
   pas_notebook_onglets = gtk_notebook_new ();
   gtk_notebook_set_show_tabs (GTK_NOTEBOOK (pas_notebook_onglets), FALSE);
+  gtk_notebook_set_show_border (GTK_NOTEBOOK (pas_notebook_onglets), FALSE);
   gtk_widget_set_name (pas_notebook_onglets, "pas_notebook_onglets");
   gtk_widget_show (pas_notebook_onglets);
   gtk_box_pack_start (GTK_BOX (pas_vbox_module), pas_notebook_onglets, TRUE, TRUE, 0);
@@ -2869,6 +2875,7 @@ create_window_admin (void)
 
   vol_notebook_onglets = gtk_notebook_new ();
   gtk_notebook_set_show_tabs (GTK_NOTEBOOK (vol_notebook_onglets), FALSE);
+  gtk_notebook_set_show_border (GTK_NOTEBOOK (vol_notebook_onglets), FALSE);
   gtk_widget_set_name (vol_notebook_onglets, "vol_notebook_onglets");
   gtk_widget_show (vol_notebook_onglets);
   gtk_box_pack_start (GTK_BOX (vol_vbox_module), vol_notebook_onglets, TRUE, TRUE, 0);
@@ -3328,7 +3335,7 @@ create_window_admin (void)
   gtk_box_pack_start (GTK_BOX (vol_vbox_prevus), vol_champ_prevus, FALSE, FALSE, 0);
   gtk_alignment_set_padding (GTK_ALIGNMENT (vol_champ_prevus), 3, 3, 9, 9);
 
-  vol_spin_prevus_adj = gtk_adjustment_new (60, 1, 900, 1, 10, 10);
+  vol_spin_prevus_adj = gtk_adjustment_new (54, 1, 900, 1, 10, 10);
   vol_spin_prevus = gtk_spin_button_new (GTK_ADJUSTMENT (vol_spin_prevus_adj), 1, 0);
   gtk_widget_set_name (vol_spin_prevus, "vol_spin_prevus");
   gtk_widget_show (vol_spin_prevus);
@@ -3369,22 +3376,43 @@ create_window_admin (void)
   gtk_box_pack_start (GTK_BOX (vol_vbox_escales), vol_sur_escales, FALSE, FALSE, 0);
   gtk_misc_set_alignment (GTK_MISC (vol_sur_escales), 0, 0.5);
 
-  vol_champ_escales = gtk_alignment_new (0, 0, 1, 1);
-  gtk_widget_set_name (vol_champ_escales, "vol_champ_escales");
-  gtk_widget_show (vol_champ_escales);
-  gtk_box_pack_start (GTK_BOX (vol_vbox_escales), vol_champ_escales, FALSE, FALSE, 0);
-  gtk_alignment_set_padding (GTK_ALIGNMENT (vol_champ_escales), 3, 3, 9, 9);
+  vbox2 = gtk_vbox_new (FALSE, 0);
+  gtk_widget_set_name (vbox2, "vbox2");
+  gtk_widget_show (vbox2);
+  gtk_box_pack_start (GTK_BOX (vol_vbox_escales), vbox2, FALSE, FALSE, 0);
 
   vol_combo_escales = gtk_combo_box_new_text ();
   gtk_widget_set_name (vol_combo_escales, "vol_combo_escales");
-  gtk_widget_show (vol_combo_escales);
-  gtk_container_add (GTK_CONTAINER (vol_champ_escales), vol_combo_escales);
+  gtk_box_pack_start (GTK_BOX (vbox2), vol_combo_escales, TRUE, TRUE, 0);
   gtk_combo_box_append_text (GTK_COMBO_BOX (vol_combo_escales), _("Direct"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (vol_combo_escales), _("1 escale"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (vol_combo_escales), _("2 escales"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (vol_combo_escales), _("3 escales"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (vol_combo_escales), _("4 escales"));
   gtk_combo_box_append_text (GTK_COMBO_BOX (vol_combo_escales), _("5 escales"));
+
+  table1 = gtk_table_new (2, 1, FALSE);
+  gtk_widget_set_name (table1, "table1");
+  gtk_widget_show (table1);
+  gtk_box_pack_start (GTK_BOX (vbox2), table1, TRUE, TRUE, 0);
+
+  vol_radio_escale = gtk_radio_button_new_with_mnemonic (NULL, _("Direct"));
+  gtk_widget_set_name (vol_radio_escale, "vol_radio_escale");
+  gtk_widget_show (vol_radio_escale);
+  gtk_table_attach (GTK_TABLE (table1), vol_radio_escale, 0, 1, 0, 1,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (vol_radio_escale), vol_radio_escale_group);
+  vol_radio_escale_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (vol_radio_escale));
+
+  vol_radio_escale1 = gtk_radio_button_new_with_mnemonic (NULL, _("Avec escale"));
+  gtk_widget_set_name (vol_radio_escale1, "vol_radio_escale1");
+  gtk_widget_show (vol_radio_escale1);
+  gtk_table_attach (GTK_TABLE (table1), vol_radio_escale1, 0, 1, 1, 2,
+                    (GtkAttachOptions) (GTK_FILL),
+                    (GtkAttachOptions) (0), 0, 0);
+  gtk_radio_button_set_group (GTK_RADIO_BUTTON (vol_radio_escale1), vol_radio_escale_group);
+  vol_radio_escale_group = gtk_radio_button_get_group (GTK_RADIO_BUTTON (vol_radio_escale1));
 
   vol_carte_ctrl = gtk_alignment_new (0, 0, 1, 1);
   gtk_widget_set_name (vol_carte_ctrl, "vol_carte_ctrl");
@@ -3874,6 +3902,7 @@ create_window_admin (void)
 
   per_notebook_onglets = gtk_notebook_new ();
   gtk_notebook_set_show_tabs (GTK_NOTEBOOK (per_notebook_onglets), FALSE);
+  gtk_notebook_set_show_border (GTK_NOTEBOOK (per_notebook_onglets), FALSE);
   gtk_widget_set_name (per_notebook_onglets, "per_notebook_onglets");
   gtk_widget_show (per_notebook_onglets);
   gtk_box_pack_start (GTK_BOX (per_vbox_module), per_notebook_onglets, TRUE, TRUE, 0);
@@ -5225,6 +5254,7 @@ create_window_admin (void)
 
   av_notebook_onglets = gtk_notebook_new ();
   gtk_notebook_set_show_tabs (GTK_NOTEBOOK (av_notebook_onglets), FALSE);
+  gtk_notebook_set_show_border (GTK_NOTEBOOK (av_notebook_onglets), FALSE);
   gtk_widget_set_name (av_notebook_onglets, "av_notebook_onglets");
   gtk_widget_show (av_notebook_onglets);
   gtk_box_pack_start (GTK_BOX (av_vbox_module), av_notebook_onglets, TRUE, TRUE, 0);
@@ -6355,6 +6385,7 @@ create_window_admin (void)
 
   ae_notebook_onglets = gtk_notebook_new ();
   gtk_notebook_set_show_tabs (GTK_NOTEBOOK (ae_notebook_onglets), FALSE);
+  gtk_notebook_set_show_border (GTK_NOTEBOOK (ae_notebook_onglets), FALSE);
   gtk_widget_set_name (ae_notebook_onglets, "ae_notebook_onglets");
   gtk_widget_show (ae_notebook_onglets);
   gtk_box_pack_start (GTK_BOX (ae_vbox_module), ae_notebook_onglets, TRUE, TRUE, 0);
@@ -7282,6 +7313,15 @@ create_window_admin (void)
   g_signal_connect ((gpointer) vol_entry_harr, "changed",
                     G_CALLBACK (on_vol_entry_heure_changed),
                     NULL);
+  g_signal_connect ((gpointer) vol_combo_escales, "changed",
+                    G_CALLBACK (on_vol_combo_escales_changed),
+                    NULL);
+  g_signal_connect ((gpointer) vol_radio_escale, "toggled",
+                    G_CALLBACK (on_vol_radio_escale_toggled),
+                    NULL);
+  g_signal_connect ((gpointer) vol_radio_escale1, "toggled",
+                    G_CALLBACK (on_vol_radio_escale_toggled),
+                    NULL);
   g_signal_connect ((gpointer) vol_btnp_enregistrer, "clicked",
                     G_CALLBACK (on_vol_btnp_enregistrer_clicked),
                     NULL);
@@ -7826,8 +7866,11 @@ create_window_admin (void)
   GLADE_HOOKUP_OBJECT (window_admin, vol_entry_prix, "vol_entry_prix");
   GLADE_HOOKUP_OBJECT (window_admin, vol_vbox_escales, "vol_vbox_escales");
   GLADE_HOOKUP_OBJECT (window_admin, vol_sur_escales, "vol_sur_escales");
-  GLADE_HOOKUP_OBJECT (window_admin, vol_champ_escales, "vol_champ_escales");
+  GLADE_HOOKUP_OBJECT (window_admin, vbox2, "vbox2");
   GLADE_HOOKUP_OBJECT (window_admin, vol_combo_escales, "vol_combo_escales");
+  GLADE_HOOKUP_OBJECT (window_admin, table1, "table1");
+  GLADE_HOOKUP_OBJECT (window_admin, vol_radio_escale, "vol_radio_escale");
+  GLADE_HOOKUP_OBJECT (window_admin, vol_radio_escale1, "vol_radio_escale1");
   GLADE_HOOKUP_OBJECT (window_admin, vol_carte_ctrl, "vol_carte_ctrl");
   GLADE_HOOKUP_OBJECT (window_admin, vol_vbox_ctrl, "vol_vbox_ctrl");
   GLADE_HOOKUP_OBJECT (window_admin, vol_sur_ctrl, "vol_sur_ctrl");
@@ -9057,6 +9100,7 @@ create_window_passager (void)
 
   esp_notebook_pages = gtk_notebook_new ();
   gtk_notebook_set_show_tabs (GTK_NOTEBOOK (esp_notebook_pages), FALSE);
+  gtk_notebook_set_show_border (GTK_NOTEBOOK (esp_notebook_pages), FALSE);
   gtk_widget_set_name (esp_notebook_pages, "esp_notebook_pages");
   gtk_widget_show (esp_notebook_pages);
   gtk_box_pack_start (GTK_BOX (esp_vbox_contenu), esp_notebook_pages, TRUE, TRUE, 0);
@@ -11032,6 +11076,7 @@ create_window_personnel (void)
 
   epn_notebook_pages = gtk_notebook_new ();
   gtk_notebook_set_show_tabs (GTK_NOTEBOOK (epn_notebook_pages), FALSE);
+  gtk_notebook_set_show_border (GTK_NOTEBOOK (epn_notebook_pages), FALSE);
   gtk_widget_set_name (epn_notebook_pages, "epn_notebook_pages");
   gtk_widget_show (epn_notebook_pages);
   gtk_box_pack_start (GTK_BOX (epn_vbox_contenu), epn_notebook_pages, TRUE, TRUE, 0);

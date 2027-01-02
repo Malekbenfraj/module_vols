@@ -477,3 +477,15 @@ on_vol_coche_confirmer_toggled         (GtkToggleButton *togglebutton,
 void
 on_vol_coche_confirmer_toggled         (GtkToggleButton *togglebutton,
                                         gpointer         user_data);
+
+void
+on_vol_combo_escales_changed           (GtkComboBox     *combobox,
+                                        gpointer         user_data);
+
+void
+on_vol_radio_escale_toggled            (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);
+
+void
+on_vol_radio_escale_toggled            (GtkToggleButton *togglebutton,
+                                        gpointer         user_data);

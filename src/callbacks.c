@@ -855,3 +855,46 @@ on_vol_coche_confirmer_toggled         (GtkToggleButton *togglebutton,
 {
   vol_confirmation_cochee ();
 }
+
+void
+on_vol_combo_escales_changed           (GtkComboBox     *combobox,
+                                        gpointer         user_data)
+{
+  int n = gtk_combo_box_get_active (combobox);
+  if (n < 0) return;
+
+  gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (
+    lookup_widget (GTK_WIDGET (combobox),
+                   n == 0 ? "vol_radio_escale" : "vol_radio_escale1")), TRUE);
+
+  if (n == 0)
+    gtk_widget_hide (GTK_WIDGET (combobox));
+  else
+    gtk_widget_show (GTK_WIDGET (combobox));
+}
+
+
+void
+on_vol_radio_escale_toggled            (GtkToggleButton *togglebutton,
+                                        gpointer         user_data)
+{
+  GtkWidget *avec, *combo;
+
+  avec = lookup_widget (GTK_WIDGET (togglebutton), "vol_radio_escale1");
+  if (GTK_WIDGET (togglebutton) != avec)
+    return;
+
+  combo = lookup_widget (GTK_WIDGET (togglebutton), "vol_combo_escales");
+
+  if (gtk_toggle_button_get_active (togglebutton))
+    {
+      gtk_widget_show (combo);
+      if (gtk_combo_box_get_active (GTK_COMBO_BOX (combo)) < 1)
+        gtk_combo_box_set_active (GTK_COMBO_BOX (combo), 1);
+    }
+  else
+    {
+      gtk_combo_box_set_active (GTK_COMBO_BOX (combo), 0);
+      gtk_widget_hide (combo);
+    }
+}
