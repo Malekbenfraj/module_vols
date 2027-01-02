@@ -17,8 +17,14 @@ carthage_SOURCES = \
 	ui_theme.c ui_theme.h \
 	ui_anim.c ui_anim.h \
 	ui_shell.c ui_shell.h \
-	connexion.c connexion.h \
-	gabarit.c gabarit.h \
-	vol_admin.c vol_admin.h
+	passager.c passager.h \
+	vol.c vol.h \
+	avion.c avion.h \
+	aeroport.c aeroport.h \
+	personnel.c personnel.h \
+	pont_reservations.c pont_reservations.h \
+	WC_reservation.c WC_reservation.h
+	
 
 carthage_LDADD = @PACKAGE_LIBS@ $(INTLLIBS) -lm
+
